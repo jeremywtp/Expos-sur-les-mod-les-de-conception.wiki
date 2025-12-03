@@ -229,6 +229,7 @@ C’est exactement ce que fait le Décorateur.
 Quand on utilise uniquement l’héritage, on crée une sous-classe par type de notification :
 
 <img width="440" height="170" alt="image" src="https://github.com/user-attachments/assets/38e1abb2-8f21-45ac-a9be-8f9ef470ae66" />
+
 Cela fonctionne tant que tu n’as qu’un seul type de notification à gérer.
 
 — Problème réel : les combinaisons explosent
