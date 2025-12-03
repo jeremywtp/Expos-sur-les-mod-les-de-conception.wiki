@@ -72,7 +72,6 @@ observateurs ('''Afficheur''', alertes, tableaux de bord…)
 lorsque la température change. :contentReference[oaicite:6]{index=6}
 
 ==== Interface Observateur ====
-
 ```java
 public interface Observateur {
     void actualiser(int nouvelleValeur);
@@ -107,7 +106,6 @@ public class CapteurTemperature {
 }
 
 ==== Observateur concret : Afficheur ====
-
 public class Afficheur implements Observateur {
 
     private String nom;
@@ -124,7 +122,6 @@ public class Afficheur implements Observateur {
 }
 
 ==== Mise en application ====
-
 CapteurTemperature capteur = new CapteurTemperature();
 
 Afficheur ecran1 = new Afficheur("Écran1");
