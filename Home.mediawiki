@@ -204,3 +204,67 @@ Le '''Component''' définit l’interface commune pour toute instance des objets
 '''ConcreteDecorators''' ajoutent ainsi un comportement spécifique grâce à leurs méthodes. 
 
 == 3. Cas d'usages / Exemples == 
+
+=== Introduction intuitive : l'analogie des vêtements ===
+
+Pour comprendre le Décorateur, imagine qu’un objet = une personne,
+et qu’un comportement supplémentaire = un vêtement que tu ajoutes.
+
+<img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/9bfe2a97-868b-4d5f-888e-a0db9cf26125" />
+
+Tu es « l’objet de base ».
+
+Tu enfiles un pull → nouveau comportement ajouté.
+
+Tu ajoutes une veste → un autre comportement.
+
+Tu mets un imperméable → encore une couche supplémentaire.
+
+Chaque couche ajoute une fonctionnalité, sans modifier ton corps.
+C’est exactement ce que fait le Décorateur.
+
+=== Cas d’usage 1 : Notifications multi-canal ===
+— Problème initial : les sous-classes simples
+
+Quand on utilise uniquement l’héritage, on crée une sous-classe par type de notification :
+
+<img width="440" height="170" alt="image" src="https://github.com/user-attachments/assets/38e1abb2-8f21-45ac-a9be-8f9ef470ae66" />
+Cela fonctionne tant que tu n’as qu’un seul type de notification à gérer.
+
+— Problème réel : les combinaisons explosent
+
+Lorsque l'utilisateur souhaite combiner plusieurs types de notifications, on assiste à une explosion du nombre de sous-classes :
+
+<img width="630" height="340" alt="image" src="https://github.com/user-attachments/assets/59a578ea-a274-4f7c-ac8f-79a801b3fb7b" />
+
+— Solution : empilement de décorateurs (pile dynamique)
+Le modèle Décorateur résout ce problème via une composition flexible.
+Exemple d’empilement :
+
+<img width="640" height="460" alt="image" src="https://github.com/user-attachments/assets/f71d5d74-3f40-48f2-8488-c9c7d7ed6c75" />
+
+
+
+=== Cas d’usage 2 : Compression & Chiffrement des données ===
+
+Ce cas d’usage montre comment on peut empiler plusieurs transformations de données
+(sans modifier l’objet de base).
+
+Voici la structure illustrée :
+
+<img width="540" height="550" alt="image" src="https://github.com/user-attachments/assets/823ce196-1acf-4cb7-9f25-84ea9747e23c" />
+
+Empilement à l’exécution : 
+
+DataSource src = new FileDataSource("data.dat")
+src = new EncryptionDecorator(src)
+src = new CompressionDecorator(src)
+
+Fonctionnement :
+
+L’application emballe l’objet de la source de données à l’aide de deux décorateurs. Ils modifient la manière dont les données sont lues et écrites sur le disque :
+
+Les décorateurs chiffrent et compressent les données juste avant qu’elles soient écrites sur le disque. La classe d’origine écrit les données chiffrées et protégées dans le fichier sans savoir qu’il y a eu une modification.
+
+Une fois que les données sont lues depuis le disque, elles repassent dans ces mêmes décorateurs qui les décompressent et les déchiffrent.
+
