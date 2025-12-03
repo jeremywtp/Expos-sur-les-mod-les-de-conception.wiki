@@ -1,1 +1,47 @@
-salut
+Présentation des modèles de conceptions Observateur & Décorateur
+
+= 1. Observateur =
+== Patron de conception « Observateur » ==
+
+=== En quoi consiste le modèle ? ===
+Le patron de conception '''Observateur''' (''Observer'') est un patron comportemental du catalogue GoF.  
+Il définit une relation de dépendance '''un-à-plusieurs''' entre un objet principal, appelé ''Sujet'' (ou ''Observable''), et un ensemble d’objets secondaires appelés ''Observateurs''.  
+
+Lorsqu’un changement d’état survient dans le Sujet, celui-ci '''notifie automatiquement''' l’ensemble des Observateurs inscrits, qui se mettent à jour sans que le Sujet connaisse les détails de leur fonctionnement.  
+Ce mécanisme repose sur un système de '''souscription / notification'''.
+
+=== À quel problème ou besoin répond le modèle ? ===
+Le modèle Observateur répond notamment aux besoins suivants :
+* '''Réduire le couplage''' entre des composants souhaitant réagir aux mêmes événements.
+* Permettre la '''mise à jour automatique''' de plusieurs objets lorsque l’état d’un autre change.
+* Faciliter la conception de systèmes '''évènementiels''' ou reposant sur des flux de données en temps réel.
+* Éviter que des classes dépendantes ne soient obligées de '''scruter en permanence''' l’état d’un objet (pas de polling inutile).
+
+Exemples de situations où ce besoin émerge :
+* Interfaces graphiques (listeners d’événements)  
+* Architecture MVC (le modèle notifie les vues)  
+* Flux d’actualités, systèmes de notifications, messageries, etc. :contentReference[oaicite:1]{index=1}
+
+=== Paradigme et logique générale du modèle ===
+Le modèle s’inscrit dans une logique de :
+* '''Couplage faible''' : le Sujet ne connaît que l’interface abstraite des Observateurs.  
+* '''Publication / Souscription''' (''publish-subscribe'') : les Observateurs s'abonnent au Sujet qui les avertit au moindre changement.  
+* '''Inversion de dépendance évènementielle''' : le Sujet ne commande pas les Observateurs, il se contente de diffuser des notifications.  
+* '''Ouvert/Fermé (OCP)''' : on peut ajouter autant d’Observateurs que nécessaire sans modifier le Sujet.  
+
+Schéma conceptuel :  
+Le Sujet → Notifie → Observateurs  
+Les Observateurs → Réagissent via une méthode du type <code>update()</code>. :contentReference[oaicite:2]{index=2}
+
+== Avantages ==
+* '''Couplage faible''' entre Sujet et Observateurs.  
+* '''Extensibilité forte''' : ajout d’observateurs à la volée, sans modifier le Sujet.  
+* '''Gestion naturelle de multiples vues''' ou multiples réactions à un même événement.  
+* '''Mise à jour automatique''' des Observateurs, sans polling. :contentReference[oaicite:3]{index=3}
+
+=== Inconvénients ===
+* Risque de '''dégradation des performances''' si trop d’Observateurs ou trop d’événements.  
+* Gestion parfois complexe des '''désinscriptions''' (risques de fuites mémoire).  
+* '''Ordre de notification non garanti''', sauf gestion explicite.  
+* Possibilité de '''boucles de notifications''' si un Observateur modifie le Sujet durant sa mise à jour. :contentReference[oaicite:4]{index=4}
+
