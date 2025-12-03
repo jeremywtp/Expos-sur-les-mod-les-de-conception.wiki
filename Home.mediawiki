@@ -59,7 +59,8 @@ Les Observateurs → Réagissent via une méthode du type <code>update()</code>.
 
 = Sources =
 
-https://designpattern.fr/design-patterns/observer/
+https://designpattern.fr/design-patterns/observer/  
 https://refactoring.guru/fr/design-patterns/observer
-
+https://refactoring.guru/fr/design-patterns/decorator  
+https://design-patterns.fr/observateur  
 https://fr.wikipedia.org/wiki/D%C3%A9corateur_(patron_de_conception)
