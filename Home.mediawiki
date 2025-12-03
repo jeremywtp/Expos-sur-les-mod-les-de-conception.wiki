@@ -81,7 +81,8 @@ Le patron Observateur met en jeu quatre acteurs principaux définissant les él�
 
 Le diagramme ci-dessous illustre la structure du patron : le **Sujet** (Observable) notifie une collection d'**Observateurs** via leur interface commune lors d'un changement d'état.
 
-<img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/191427a8-1100-4dea-b628-ccd77125a669" />
+<img width="704" height="384" alt="image" src="https://github.com/user-attachments/assets/191427a8-1100-4dea-b628-ccd77125a669" />
+
 == 3. Cas d'usages / Exemples ==
 
 
