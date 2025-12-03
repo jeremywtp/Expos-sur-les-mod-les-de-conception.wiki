@@ -141,10 +141,10 @@ capteur.setTemperature(25);
 
 Lorsque <code>setTemperature()</code> est appelée :
 
-#1. Le Sujet met à jour sa donnée interne.
-#2. Il appelle automatiquement <code>notifierObservateurs()</code>.
-#3. Chaque Observateur reçoit la nouvelle valeur via <code>actualiser()</code>.
-#4. Chaque Observateur réagit selon sa logique propre (affichage, alerte, graphique…).
+#. Le Sujet met à jour sa donnée interne.
+#. Il appelle automatiquement <code>notifierObservateurs()</code>.
+#. Chaque Observateur reçoit la nouvelle valeur via <code>actualiser()</code>.
+#. Chaque Observateur réagit selon sa logique propre (affichage, alerte, graphique…).
 
 Ce comportement montre :
 
