@@ -56,3 +56,8 @@ Les Observateurs → Réagissent via une méthode du type <code>update()</code>.
 == 2. Structure ==
 
 == 3. Cas d'usages / Exemples == 
+
+= Sources =
+
+https://designpattern.fr/design-patterns/observer/
+https://fr.wikipedia.org/wiki/D%C3%A9corateur_(patron_de_conception)
