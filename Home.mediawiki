@@ -148,11 +148,9 @@ Lorsque <code>setTemperature()</code> est appelée :
 
 Ce comportement montre :
 
-le '''couplage faible''',
-
-la '''mise à jour automatique''',
-
-l’ajout ou retrait d’observateurs '''sans modifier le Sujet'''.
+# le '''couplage faible''',
+# la '''mise à jour automatique''',
+# l’ajout ou retrait d’observateurs '''sans modifier le Sujet'''.
 
 
 = 2. Patron de conception « Décorateur » =
