@@ -47,55 +47,118 @@ Les Observateurs → Réagissent via une méthode du type <code>update()</code>.
 
 == 2. Structure ==
 
-== 3. Cas d'usages / Exemples == 
+== 3. Cas d'usages / Exemples ==
+
+
+=== Cas d’usage général ===
+
+Le patron de conception '''Observateur''' intervient dans toutes les situations où plusieurs objets
+doivent être automatiquement avertis lorsqu’un autre objet change d’état.  
+Il est particulièrement adapté aux systèmes :
+* '''évènementiels''' (listeners, signaux, interactions utilisateur),
+* '''MVC''' (le Modèle notifie les Vues lorsqu’une donnée change),
+* '''interfaces graphiques''' (Java Swing, JavaFX),
+* '''notifications en temps réel''' (flux d’actualités, messageries, abonnements),
+comme présenté dans le document de référence du groupe. :contentReference[oaicite:5]{index=5}
+
+Le principe central est :  
+'''un changement d’état → une notification automatique → une mise à jour des observateurs'''.
+
+---
+
+=== Exemple concret : Capteur de température ===
+L’exemple suivant illustre un sujet ('''CapteurTemperature''') qui avertit automatiquement plusieurs 
+observateurs ('''Afficheur''', alertes, tableaux de bord…)
+lorsque la température change. :contentReference[oaicite:6]{index=6}
+
+==== Interface Observateur ====
+
+```java
+public interface Observateur {
+    void actualiser(int nouvelleValeur);
+}
+==== Sujet observé : CapteurTemperature ====
+import java.util.ArrayList;
+import java.util.List;
+
+public class CapteurTemperature {
+
+    private List<Observateur> observateurs = new ArrayList<>();
+    private int temperature;
+
+    public void ajouterObservateur(Observateur obs) {
+        observateurs.add(obs);
+    }
+
+    public void retirerObservateur(Observateur obs) {
+        observateurs.remove(obs);
+    }
+
+    public void setTemperature(int t) {
+        this.temperature = t;
+        notifierObservateurs();
+    }
+
+    private void notifierObservateurs() {
+        for (Observateur obs : observateurs) {
+            obs.actualiser(this.temperature);
+        }
+    }
+}
+
+==== Observateur concret : Afficheur ====
+
+public class Afficheur implements Observateur {
+
+    private String nom;
+
+    public Afficheur(String nom) { 
+        this.nom = nom;
+    }
+
+    @Override
+    public void actualiser(int nouvelleValeur) {
+        System.out.println(nom + " affiche : Température = " 
+                           + nouvelleValeur + "°C");
+    }
+}
+
+==== Mise en application ====
+
+CapteurTemperature capteur = new CapteurTemperature();
+
+Afficheur ecran1 = new Afficheur("Écran1");
+Afficheur ecran2 = new Afficheur("Écran2");
+
+capteur.ajouterObservateur(ecran1);
+capteur.ajouterObservateur(ecran2);
+
+capteur.setTemperature(25);
+// -> "Écran1 affiche : Température = 25°C"
+// -> "Écran2 affiche : Température = 25°C"
+
+=== Comportement du modèle en action ===
+
+Lorsque <code>setTemperature()</code> est appelée :
+
+#1. Le Sujet met à jour sa donnée interne.
+#2. Il appelle automatiquement <code>notifierObservateurs()</code>.
+#3. Chaque Observateur reçoit la nouvelle valeur via <code>actualiser()</code>.
+#4. Chaque Observateur réagit selon sa logique propre (affichage, alerte, graphique…).
+
+Ce comportement montre :
+
+le '''couplage faible''',
+
+la '''mise à jour automatique''',
+
+l’ajout ou retrait d’observateurs '''sans modifier le Sujet'''.
+
 
 = 2. Patron de conception « Décorateur » =
 
 == 1. Présentation ==
 
-Le modèle Décorateur (ou Wrapper) est un patron de conception structurel qui permet d'ajouter dynamiquement de nouveaux comportements à un objet existant sans modifier sa structure interne.
-
-=== A quel problème/besoin répond le problème ? ===
-
-Le modèle répond principalement aux limites de l'héritage statique :
-* Problème de l'explosion combinatoire : L'utilisation de l'héritage pour gérer des options cumulables conduit à une multiplication exponentielle des sous-classes (une classe par combinaison d'options).
-* Besoin de flexibilité dynamique :Il existe un besoin d'attribuer des responsabilités à un objet spécifique au moment de l'exécution (runtime), et non à la compilation. L'héritage ne permet pas d'ajouter ou de retirer des fonctionnalités une fois l'objet instancié.
-
-=== Paradigme/logique du modèle, idée général de la solution ===
-
-Le paradigme repose sur le principe de l'enveloppe (wrapper) et de la transparence d'interface.
-
-* Composition récursive : La solution consiste à enfermer l'objet initial dans un objet "Décorateur" qui contient une référence vers lui.
-* Même Interface : Le Décorateur et l'objet décoré partagent la même interface ou super-classe abstraite. Cela permet au code client de traiter l'objet décoré exactement comme l'objet original (Principe de Substitution).
-* Délégation et Enrichissement : Le Décorateur intercepte les appels de méthodes. Il ajoute son propre comportement (avant ou après), puis délègue le travail à l'objet qu'il enveloppe.
-* Cumul des comportements : Il est possible d'imbriquer plusieurs décorateurs les uns dans les autres. L'appel d'une méthode traverse alors toute la chaîne de décorateurs, cumulant les effets de chaque couche.
-
-=== Avantage/Inconvénient ===
-
-{| class="wikitable"
-! Avantages !! Inconvénients
-|-
-| 
-* Extension dynamique : Ajout de fonctionnalités au runtime sans recompiler ni modifier les classes existantes.
-* Responsabilité Unique (SRP) : Chaque fonctionnalité supplémentaire est isolée dans sa propre classe, simplifiant la maintenance.
-* Réduction du nombre de classes : Remplace une hiérarchie d'héritage complexe par une composition d'objets simples, évitant l'explosion combinatoire.
-| 
-* Complexité structurelle : Augmente le nombre de petits objets dans le système, rendant le code parfois plus verbeux à l'instanciation.
-* Difficulté de débogage : Le flux de contrôle traverse de multiples couches d'objets, rendant le traçage des erreurs plus ardu.
-* Risque d'assemblage : L'ordre d'application des décorateurs est important et n'est pas contrôlé par le compilateur, ce qui peut mener à des erreurs logiques si la pile est mal construite.
-|}
-
 == 2. Structure ==
-
-=== Diagramme UML ===
-
-<img width="480" height="520" alt="image" src="https://github.com/user-attachments/assets/db724ecb-0b4c-423e-8834-7467c363c93d" />
-
-=== Acteurs du modèle ===
-
-Le '''Component''' définit l’interface commune pour toute instance des objets. <br>
-'''ConcreteComponent''' est l’implémentation de base, l'objet neutre qui sera au centre de tous décorateur. <br>
-'''Decorator abstrait''' reprend cette interface basique et établie les méthodes que tous décorateurs utiliseront pour donner une valeur ajouté au Component. Il contient forcément une référence vers un Component qu’il encapsule, qui peut lui même déjà être encapsulé dans d'autres décorateurs. <br>
-'''ConcreteDecoratorA/B''' ajoutent ainsi un comportement spécifique grace à leurs méthodes.
 
 == 3. Cas d'usages / Exemples == 
