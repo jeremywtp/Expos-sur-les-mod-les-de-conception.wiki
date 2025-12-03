@@ -1,7 +1,7 @@
 Présentation des modèles de conceptions Observateur & Décorateur
 
-= 1. Observateur =
-== Patron de conception « Observateur » ==
+= 1. Patron de conception « Observateur » =
+== 1. Présentation ==
 
 === En quoi consiste le modèle ? ===
 Le patron de conception '''Observateur''' (''Observer'') est un patron comportemental du catalogue GoF.  
@@ -45,3 +45,14 @@ Les Observateurs → Réagissent via une méthode du type <code>update()</code>.
 * '''Ordre de notification non garanti''', sauf gestion explicite.  
 * Possibilité de '''boucles de notifications''' si un Observateur modifie le Sujet durant sa mise à jour. :contentReference[oaicite:4]{index=4}
 
+== 2. Structure ==
+
+== 3. Cas d'usages / Exemples == 
+
+= 2. Patron de conception « Décorateur » =
+
+== 1. Présentation ==
+
+== 2. Structure ==
+
+== 3. Cas d'usages / Exemples == 
