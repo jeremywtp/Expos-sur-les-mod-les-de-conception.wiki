@@ -59,6 +59,7 @@ Il est particulièrement adapté aux systèmes :
 * '''MVC''' (le Modèle notifie les Vues lorsqu’une donnée change),
 * '''interfaces graphiques''' (Java Swing, JavaFX),
 * '''notifications en temps réel''' (flux d’actualités, messageries, abonnements),
+comme présenté dans le document de référence du groupe. :contentReference[oaicite:5]{index=5}
 
 Le principe central est :  
 '''un changement d’état → une notification automatique → une mise à jour des observateurs'''.
@@ -71,6 +72,7 @@ observateurs ('''Afficheur''', alertes, tableaux de bord…)
 lorsque la température change. :contentReference[oaicite:6]{index=6}
 
 ==== Interface Observateur ====
+
 ```java
 public interface Observateur {
     void actualiser(int nouvelleValeur);
@@ -105,6 +107,7 @@ public class CapteurTemperature {
 }
 
 ==== Observateur concret : Afficheur ====
+
 public class Afficheur implements Observateur {
 
     private String nom;
@@ -121,6 +124,7 @@ public class Afficheur implements Observateur {
 }
 
 ==== Mise en application ====
+
 CapteurTemperature capteur = new CapteurTemperature();
 
 Afficheur ecran1 = new Afficheur("Écran1");
@@ -154,5 +158,16 @@ Ce comportement montre :
 == 1. Présentation ==
 
 == 2. Structure ==
+
+=== UML === 
+
+<img width="480" height="520" alt="image" src="https://github.com/user-attachments/assets/3526dd9f-fd5e-40ff-80df-b8f40bdd11d2" />
+
+=== Acteurs ===
+
+Le '''Component''' définit l’interface commune pour toute instance des objets.
+'''ConcreteComponent''' est l’implémentation de base, l'objet neutre qui sera au centre de tous décorateurs.
+'''Base Decorator''' reprend cette interface basique et établit les méthodes que tous décorateurs utiliseront pour donner une valeur ajoutée au Component. Il contient forcément une référence vers un Component qu’il encapsule, qui peut lui-même déjà être encapsulé dans d'autres décorateurs.
+'''ConcreteDecorators''' ajoutent ainsi un comportement spécifique grâce à leurs méthodes. 
 
 == 3. Cas d'usages / Exemples == 
