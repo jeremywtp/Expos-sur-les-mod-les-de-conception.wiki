@@ -152,7 +152,7 @@ Ce comportement montre :
 
 = 2. Patron de conception « Décorateur » =
 
-=== 1. Présentation ===
+== 1. Présentation ==
 
 Le modèle Décorateur (ou Wrapper) est un patron de conception structurel qui permet d'ajouter dynamiquement de nouveaux comportements à un objet existant sans modifier sa structure interne.
 
