@@ -175,7 +175,7 @@ Le paradigme repose sur le principe de l'enveloppe (wrapper) et de la transparen
 * Délégation et Enrichissement : Le Décorateur intercepte les appels de méthodes. Il ajoute son propre comportement (avant ou après), puis délègue le travail à l'objet qu'il enveloppe.
 * Cumul des comportements : Il est possible d'imbriquer plusieurs décorateurs les uns dans les autres. L'appel d'une méthode traverse alors toute la chaîne de décorateurs, cumulant les effets de chaque couche.
 
-== Avantage/Inconvénient ==
+=== Avantage/Inconvénient ===
 
 {| class="wikitable"
 ! Avantages !! Inconvénients
