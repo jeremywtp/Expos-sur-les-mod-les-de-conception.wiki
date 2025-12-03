@@ -47,6 +47,41 @@ Les Observateurs → Réagissent via une méthode du type <code>update()</code>.
 
 == 2. Structure ==
 
+=== Revue individuelle des acteurs ===
+
+Le patron Observateur met en jeu quatre acteurs principaux définissant les éléments et dépendances du modèle :
+
+{| class="wikitable"
+! Acteur
+! Rôle et Responsabilités
+! Méthodes / Éléments clés
+|-
+| '''Sujet''' (Interface / Abstrait)
+| Il définit l'interface pour gérer les abonnements. Le sujet maintient la liste de ses observateurs et fournit les méthodes pour les inscrire ou les désinscrire. Il ne connaît pas la nature concrète des observateurs, garantissant un couplage faible.
+| * <tt>ajouterObservateur()</tt>
+* <tt>retirerObservateur()</tt>
+* <tt>notifierObservateurs()</tt>
+|-
+| '''Observateur''' (Interface)
+| Interface commune à tous les objets devant être notifiés. Elle déclare la méthode de mise à jour qui sera appelée par le sujet.
+| * <tt>actualiser()</tt> (ou <tt>update()</tt>)
+|-
+| '''Sujet Concret'''
+| Implémente l'interface du Sujet. Il détient l'état interne (données métier) et une collection d'observateurs. Lorsqu'un changement d'état survient, il déclenche la notification vers tous les observateurs inscrits.
+| * <tt>etat</tt> (attribut)
+* <tt>getEtat()</tt>
+* <tt>setEtat()</tt> (appelle <tt>notifierObservateurs</tt>)
+|-
+| '''Observateur Concret'''
+| Implémente l'interface Observateur. Il réalise un traitement spécifique (ex: mise à jour d'affichage) à la réception d'une notification. Il garde souvent une référence vers le sujet pour pouvoir consulter son nouvel état.
+| * <tt>actualiser()</tt> (implémentation spécifique)
+|}
+
+=== UML du modèle dans un cas général abstrait ===
+
+Le diagramme ci-dessous illustre la structure du patron : le **Sujet** (Observable) notifie une collection d'**Observateurs** via leur interface commune lors d'un changement d'état.
+
+<img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/191427a8-1100-4dea-b628-ccd77125a669" />
 == 3. Cas d'usages / Exemples ==
 
 
