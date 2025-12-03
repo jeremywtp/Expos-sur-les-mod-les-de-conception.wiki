@@ -63,7 +63,7 @@ Il est particulièrement adapté aux systèmes :
 Le principe central est :  
 '''un changement d’état → une notification automatique → une mise à jour des observateurs'''.
 
----
+
 
 === Exemple concret : Capteur de température ===
 L’exemple suivant illustre un sujet ('''CapteurTemperature''') qui avertit automatiquement plusieurs 
